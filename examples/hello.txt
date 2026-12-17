@@ -1,0 +1,1 @@
+Print "Hello, World!" followed by a newline to stdout.

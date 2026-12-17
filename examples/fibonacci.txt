@@ -1,0 +1,2 @@
+Read a non-negative integer N from the first command-line argument and print the Nth Fibonacci number to stdout.
+If no argument is provided or N is negative, exit with status 1.

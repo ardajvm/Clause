@@ -1,0 +1,1 @@
+Read text from stdin and print the total number of lines, words, and bytes separated by spaces to stdout.

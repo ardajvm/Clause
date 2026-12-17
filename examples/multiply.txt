@@ -1,0 +1,1 @@
+Multiply 10 and 5, then print the integer result followed by a newline to stdout.
