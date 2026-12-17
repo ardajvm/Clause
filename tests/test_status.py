@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import threading
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -19,11 +20,18 @@ class TestStatus(unittest.TestCase):
         provider.complete_text.assert_not_called()
 
     def test_narrate_runs_and_stops_cleanly_on_tty(self) -> None:
+        called = threading.Event()
+
+        def fake_complete(*_args: object, **_kwargs: object) -> str:
+            called.set()
+            return "parsing syntax\nlowering ir"
+
         provider = MagicMock()
-        provider.complete_text.return_value = "parsing syntax\nlowering ir"
+        provider.complete_text.side_effect = fake_complete
         with patch.object(sys.stderr, "isatty", return_value=True):
             status = LiveStatus("hello", provider=provider, narrate=True)
             status.start()
+            self.assertTrue(called.wait(timeout=2.0))
             status.stop()
         self.assertTrue(provider.complete_text.called)
 

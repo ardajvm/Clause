@@ -8,7 +8,6 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from abc import ABC
 from typing import Any
 
 
@@ -27,8 +26,8 @@ def strip_code_fences(content: str) -> str:
     return text
 
 
-class BaseProvider(ABC):
-    """Abstract base class for OpenAI-compatible AI router providers."""
+class BaseProvider:
+    """Base class for OpenAI-compatible AI router providers."""
 
     name: str = ""
     base_url: str = ""

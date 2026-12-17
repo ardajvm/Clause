@@ -32,7 +32,7 @@ def _known_compiler_dirs(tool: str) -> list[Path]:
     """Return common non-PATH installation directories for gcc/clang/llc."""
     candidates: list[Path] = []
     if os.name == "nt":
-        program_files = Path(os.environ.get("ProgramFiles", r"C:\Program Files"))
+        program_files = Path(os.environ.get("PROGRAMFILES", r"C:\Program Files"))
         local_app = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
         if tool in ("clang", "llc"):
             candidates.extend([
